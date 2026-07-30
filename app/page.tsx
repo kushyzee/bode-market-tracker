@@ -1,19 +1,33 @@
-import { Button } from "@/components/ui/button"
+"use client";
 
-export default function Page() {
-  return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+import { useMarketSchedule } from "@/features/market-schedule/hooks/useMarketSchedule";
+import { StatusCard } from "@/features/market-schedule/components/StatusCard";
+import { PrevNextCards } from "@/features/market-schedule/components/PrevNextCards";
+import { UpcomingList } from "@/features/market-schedule/components/UpcomingList";
+
+export default function DashboardPage() {
+  const { snapshot, isLoading } = useMarketSchedule(10);
+
+  if (isLoading || !snapshot) {
+    return (
+      <div className="flex min-h-[60svh] items-center justify-center">
+        <p className="font-mono text-xs text-ink/40 dark:text-ink-dark/40">Loading…</p>
       </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4 px-4 pt-6">
+      <StatusCard
+        today={snapshot.today}
+        isMarketDay={snapshot.isTodayMarketDay}
+        daysUntilNext={snapshot.daysUntilNext}
+      />
+      <PrevNextCards
+        previousMarketDay={snapshot.previousMarketDay}
+        nextMarketDay={snapshot.nextMarketDay}
+      />
+      <UpcomingList today={snapshot.today} upcoming={snapshot.upcoming} />
     </div>
-  )
+  );
 }
