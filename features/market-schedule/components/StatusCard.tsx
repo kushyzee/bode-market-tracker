@@ -1,14 +1,18 @@
-import { format } from "date-fns";
-import { CycleIndicator } from "./CycleIndicator";
-import { cn } from "@/lib/utils";
+import { format } from "date-fns"
+import { CycleIndicator } from "./CycleIndicator"
+import { cn } from "@/lib/utils"
 
 interface StatusCardProps {
-  today: Date;
-  isMarketDay: boolean;
-  daysUntilNext: number;
+  today: Date
+  isMarketDay: boolean
+  daysUntilNext: number
 }
 
-export function StatusCard({ today, isMarketDay, daysUntilNext }: StatusCardProps) {
+export function StatusCard({
+  today,
+  isMarketDay,
+  daysUntilNext,
+}: StatusCardProps) {
   return (
     <div
       className={cn(
@@ -18,12 +22,12 @@ export function StatusCard({ today, isMarketDay, daysUntilNext }: StatusCardProp
           : "bg-indigo text-paper dark:bg-indigo-dark dark:text-paper-dark"
       )}
     >
-      <p className="font-mono text-xs uppercase tracking-[0.15em] opacity-80">
+      <p className="font-mono text-xs tracking-[0.15em] uppercase opacity-80">
         {format(today, "EEEE, d MMMM yyyy")}
       </p>
 
-      <p className="mt-3 font-display text-3xl font-semibold leading-tight">
-        {isMarketDay ? "Today is Market Day" : "Not market day today"}
+      <p className="mt-3 font-display text-3xl leading-tight font-semibold">
+        {isMarketDay ? "Market Day" : "Not market day"}
       </p>
 
       <div className="mt-5 flex items-center justify-between">
@@ -35,5 +39,5 @@ export function StatusCard({ today, isMarketDay, daysUntilNext }: StatusCardProp
         )}
       </div>
     </div>
-  );
+  )
 }
