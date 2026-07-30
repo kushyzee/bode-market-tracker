@@ -3,6 +3,7 @@ import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { BottomNav } from "@/components/BottomNav"
 import "./globals.css"
+import { Analytics } from "@vercel/analytics/next"
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -59,6 +60,7 @@ export default function RootLayout({
         <ThemeProvider>
           <div className="mx-auto flex min-h-svh max-w-md flex-col">
             <main className="flex-1 pb-24">{children}</main>
+            <Analytics />
             <BottomNav />
           </div>
         </ThemeProvider>
